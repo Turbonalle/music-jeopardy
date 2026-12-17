@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071b19" />
+  <title>Music Jeopardy — Julupplagan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Music Jeopardy, startsida">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>MUSIKQUIZ<br /><b>I KLASSRUMMET</b></span>
+      </a>
+      <div class="game-title" aria-label="Julupplagan Music Jeopardy">
+        <span class="edition">Christmas Edition</span>
+        <h1>Music <span>Jeopardy</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="teacher-btn" id="teacherAnswersBtn" type="button">Facit</button>
+        <button class="icon-button" id="settingsBtn" type="button" title="Inställningar för lagen" aria-label="Inställningar för lagen">⚙</button>
+      </div>
+    </header>
+
+    <section class="game-status" aria-live="polite">
+      <div class="turn-card"><span class="status-label">NÄSTA LAG</span><strong id="turnName">Ställ in lagen för att börja</strong><span id="turnHint" class="turn-hint">Välj ett kort för att höra sången</span></div>
+      <div class="status-divider"></div>
+      <div class="scoreboard" id="scoreboard" aria-label="Lagpoäng"></div>
+      <button class="start-btn" id="startBtn" type="button">Ställ in lagen <span>→</span></button>
+    </section>
+
+    <section class="board-wrap" aria-label="Spelplan">
+      <div class="board" id="board"></div>
+    </section>
+    <footer class="footer"><span>LYSSNA NOGA. TÄNK SNABBT. HA KUL.</span><span class="footer-right">LITE JULMAGI <span aria-hidden="true">✦</span></span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="setupModal" hidden>
+    <section class="dialog setup-dialog" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <button class="close-btn" data-close="setupModal" aria-label="Stäng">×</button>
+      <div class="dialog-kicker">DAGS ATT SPELA</div>
+      <h2 id="setupTitle">Ställ in lagen</h2>
+      <p class="dialog-copy">Välj antal lag och skriv ett namn för varje lag.</p>
+      <label class="field-label" for="teamCount">Antal lag</label>
+      <select id="teamCount" class="text-field">
+        <option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+      </select>
+      <div class="team-name-fields" id="teamNameFields"></div>
+      <button class="primary-btn full-btn" id="beginBtn" type="button">Slumpa startlag <span>✦</span></button>
+      <button class="reset-save-btn" id="resetSaveBtn" type="button">Nollställ sparat spel</button>
+      <p class="fine-print">Lagnamn och poäng sparas på den här enheten.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="questionModal" hidden>
+    <section class="dialog question-dialog" role="dialog" aria-modal="true" aria-labelledby="questionHeading">
+      <button class="close-btn" data-close="questionModal" aria-label="Stäng">×</button>
+      <div class="question-topline"><span id="questionCategory" class="category-tag">KATEGORI</span><span id="questionValue" class="value-tag">100 POÄNG</span></div>
+      <h2 id="questionHeading">Vad heter sången?</h2>
+      <p class="question-prompt">Lyssna på sången och svara.</p>
+      <div class="player-area" id="playerArea"></div>
+      <div class="answer-reveal" id="answerReveal" hidden></div>
+      <div class="judging-row">
+        <button class="wrong-btn" id="wrongBtn" type="button"><span>✕</span> Fel</button>
+        <div class="attempt-note" id="attemptNote">Lagets gissning</div>
+        <button class="correct-btn" id="correctBtn" type="button"><span>✓</span> Rätt!</button>
+      </div>
+      <p class="modal-footnote" id="modalFootnote">Vid fel går samma låt vidare till nästa lag.</p>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="answersModal" hidden>
+    <section class="dialog answers-dialog" role="dialog" aria-modal="true" aria-labelledby="answersTitle">
+      <button class="close-btn" data-close="answersModal" aria-label="Stäng">×</button>
+      <div class="dialog-kicker">ENDAST FÖR LÄRAREN</div>
+      <h2 id="answersTitle">Facit</h2>
+      <p class="dialog-copy">Svaren visas här i kortens ordning, från 100 till 500 poäng.</p>
+      <div class="answers-list" id="answersList"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
